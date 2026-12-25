@@ -7,7 +7,7 @@ A traffic light controller for a four-road junction (North, West, East, South), 
 - 8-state Moore FSM
 - Three-block coding style: state register, next state logic and output logic
 - 4-bit timer for green and yellow durations
-- Asynchronous, active-high reset
+- Asynchronous, active-low reset
 - Testbench included
 
 ## Ports
@@ -37,15 +37,15 @@ After `SY` the controller returns to `N`. One full round takes 80 clock cycles.
 
 ## Files
 
-- `trafficlightcontroller.v`: design module
-- `trafficlightcontroller_tb.v`: testbench (10 ns clock, includes a reset during operation)
+- `traffic_light_controller_fsm.v`: design module
+- `traffic_light_controller_tb.v`: testbench (10 ns clock, includes a reset during operation)
 
 ## How to Simulate (ModelSim)
 
 ```tcl
 vlib work
-vlog trafficlightcontroller.v trafficlightcontroller_tb.v
-vsim -voptargs=+acc work.trafficlightcontroller_tb
+vlog traffic_light_controller_fsm.v trafficlight_controller_tb.v
+vsim -voptargs=+acc work.trafficlight_controller_tb
 add wave *
 run -all
 ```
